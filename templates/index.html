@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Yield Predictor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-success">
+    <div class="container">
+        <span class="navbar-brand">
+            🌱 Smart Crop Yield Predictor
+        </span>
+    </div>
+</nav>
+
+<div class="hero">
+
+    <div class="container">
+
+        <h1>
+            Predict Crop Yield Using AI
+        </h1>
+
+        <p>
+            Enter crop, soil and weather information
+            to estimate crop yield.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container mt-5">
+
+<form method="POST" action="/predict">
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label>Crop</label>
+<input class="form-control"
+       name="crop"
+       required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Season</label>
+<input class="form-control"
+       name="season"
+       required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>State</label>
+<input class="form-control"
+       name="state"
+       required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Year</label>
+<input type="number"
+       class="form-control"
+       name="year"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Area</label>
+<input type="number"
+       step="any"
+       class="form-control"
+       name="area"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Temperature</label>
+<input type="number"
+       step="any"
+       class="form-control"
+       name="temperature"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Rainfall</label>
+<input type="number"
+       step="any"
+       class="form-control"
+       name="rainfall"
+       required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Humidity</label>
+<input class="form-control"
+       name="humidity"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Fertilizer</label>
+<input class="form-control"
+       name="fertilizer"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Pesticide</label>
+<input class="form-control"
+       name="pesticide"
+       required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>pH</label>
+<input class="form-control"
+       name="pH"
+       required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label>Nitrogen</label>
+<input class="form-control"
+       name="N"
+       required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Phosphorus</label>
+<input class="form-control"
+       name="P"
+       required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Potassium</label>
+<input class="form-control"
+       name="K"
+       required>
+</div>
+
+</div>
+
+<button class="btn btn-success btn-lg w-100">
+    Predict Yield
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result-card mt-5">
+
+    <h2>
+        Predicted Yield
+    </h2>
+
+    <h1>
+        {{ prediction }}
+    </h1>
+
+    <p>
+        Quintals per Hectare
+    </p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
