@@ -1,4 +1,4 @@
-# Crop Yield Prediction System
+# AI-Powered Agriculture Intelligence
 
 A Machine Learning project that predicts crop yield using agricultural, weather, and soil data.
 
